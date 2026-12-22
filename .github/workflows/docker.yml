@@ -9,8 +9,8 @@ on:
     tags:
       - '*'
 env:
-  DOCKER_TAG: :${{ github.ref_name || 'latest' }}
-  DOCKER_TARGET: ${{ github.ref_name || 'builder' }}
+  DOCKER_TAG: :${{ github.ref_name == 'main' && 'latest' || github.ref_name }}
+  DOCKER_TARGET: ${{ github.ref_name == 'main' && 'builder' || github.ref_name }}
   DOCKER_REPO: ${{ secrets.DOCKERHUB_USERNAME }}/${{ github.event.repository.name }}
 
 jobs:
