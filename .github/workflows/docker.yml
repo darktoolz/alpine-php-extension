@@ -34,20 +34,15 @@ jobs:
           if-file-not-found: 'ignore'
 
       - name: Build and export to Docker
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
           tags: ${{ env.DOCKER_REPO }}${{ env.DOCKER_TAG }}
+          target: release
+          push: true
           build-args: |
             source=${{ env.source }}
             name=${{ env.name }}
             depends=${{ env.depends }}
             build_depends=${{ env.build_depends }}
-
-      - name: Build and push
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          tags: ${{ env.DOCKER_REPO }}${{ env.DOCKER_TAG }}
