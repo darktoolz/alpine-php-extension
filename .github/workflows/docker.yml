@@ -6,7 +6,13 @@ on:
       - main
     paths-ignore:
       - '**.md'
+    tags:
+      - '*'
 env:
+  BUILDER: builder
+  LATEST: latest
+  DOCKER_TAG: :${{ github.ref_name || env.LATEST }}
+  DOCKER_TARGET: ${{ github.ref_name || env.BUILDER }}
   DOCKER_REPO: ${{ secrets.DOCKERHUB_USERNAME }}/${{ github.event.repository.name }}
 
 jobs:
@@ -35,11 +41,11 @@ jobs:
         with:
           context: .
           load: true
-          tags: ${{ env.DOCKER_REPO }}
+          tags: ${{ env.DOCKER_REPO }}${{ env.DOCKER_TAG }}
 
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
-          tags: ${{ env.DOCKER_REPO }}
+          tags: ${{ env.DOCKER_REPO }}${{ env.DOCKER_TAG }}

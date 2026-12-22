@@ -36,7 +36,7 @@ ARG PHP_VERSION
 ARG depends
 ARG build_depends
 RUN apk add --no-cache ca-certificates build-base make gcc autoconf automake libtool git perl zip gawk shadow curl \
-  ${depends} ${build_depends}
+  ${depends} ${build_depends} php${PHP_VERSION} php${PHP_VERSION}-dev
 
 # build is ready but dirty (with all build-requirements) image containing php-extensions
 FROM builder AS build
