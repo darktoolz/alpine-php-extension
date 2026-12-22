@@ -2,8 +2,6 @@ name: docker
 
 on:
   push:
-    branches:
-      - main
     paths-ignore:
       - '**.md'
     tags:
@@ -15,6 +13,7 @@ env:
 
 jobs:
   docker:
+    if: ${{ github.ref != 'refs/tags/main' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
