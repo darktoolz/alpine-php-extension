@@ -39,6 +39,11 @@ jobs:
           context: .
           load: true
           tags: ${{ env.DOCKER_REPO }}${{ env.DOCKER_TAG }}
+          build-args: |
+            source
+            name
+            depends
+            build_depends
 
       - name: Build and push
         uses: docker/build-push-action@v7
